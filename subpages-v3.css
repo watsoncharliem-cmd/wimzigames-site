@@ -111,3 +111,13 @@ footer small{font-size:13px}
   .code-box{padding-inline:10px}
   .code-box b{font-size:clamp(24px,7.5vw,36px);letter-spacing:2px}
 }
+/* Keep legal titles and long support addresses inside small phone screens. */
+.panel-page{overflow-wrap:anywhere}
+.nav .logo{flex:0 1 150px;max-width:42vw}
+.nav .logo img{display:block;width:100%;height:auto}
+@media(max-width:560px){
+  .nav .logo{flex-basis:118px}
+  .panel-page:not(.invite-card) h1{padding-right:0;margin-top:14px}
+  .panel-page:not(.invite-card) .peek{width:104px;right:6px}
+  .footer-links{justify-content:center;gap:12px}
+}
