@@ -17,7 +17,7 @@
     return /^[A-Z0-9]{4,10}$/.test(c) ? c : "";
   }
 
-  var code = codeFromLocation();
+  var code = /^\/f\/(?:[A-Za-z0-9]{4,10}\/?)?$/.test(location.pathname) ? codeFromLocation() : "";
   var invite = document.getElementById("invite");
   var notFound = document.getElementById("notfound");
   var isFriendPath = /^\/f(\/|$)/.test(location.pathname);
@@ -61,15 +61,29 @@
   document.getElementById("ios-steps").hidden = isAndroid;
   document.getElementById("android-note").hidden = isIOS;
 
-  // Go straight on: Android to the game or Google Play; iPhone to the App Store once it's live.
-  // If the browser blocks the jump, this page stays as the fallback.
-  var auto = new URLSearchParams(location.search).get("stay") === null;
-  if (auto && isAndroid) setTimeout(function () { location.replace(intentUrl); }, 300);
-  else if (auto && isIOS && APP_STORE_URL) setTimeout(function () { location.href = APP_STORE_URL; }, 300);
+  // The OS handles verified links before this page loads. Keep a manual app link
+  // for older clients and browsers that open invitations in a web view.
+  var auto = !new URLSearchParams(location.search).has("stay");
+  if (auto && isAndroid && document.visibilityState !== "hidden") location.replace(playUrl);
+  if (isIOS) {
+    var instructions = document.querySelector("#invite > p");
+    if (instructions) instructions.textContent = "Already playing? Tap Open it. New to Wimzi? Save your friend code first, then use it in Friends → Add friend after installing.";
+  }
 
   var copy = document.getElementById("copy-code");
+  function manualCopy() {
+    var range = document.createRange();
+    range.selectNodeContents(document.querySelector("[data-code]"));
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copy.textContent = "Select the code and copy";
+  }
   copy.addEventListener("click", function () {
     var done = function () { copy.textContent = "Copied!"; setTimeout(function () { copy.textContent = "Copy code"; }, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done); else done();
+    try {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, manualCopy);
+      else manualCopy();
+    } catch (_) { manualCopy(); }
   });
 })();

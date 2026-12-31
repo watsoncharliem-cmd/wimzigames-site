@@ -1,0 +1,113 @@
+/* Legal / support pages (privacy, terms, delete) and the invite + not-found pages: the same "sky castle" look as the
+   home page (styles.css): white header with the gold line, a blue sky band with drifting clouds, the page on a
+   gold-rimmed parchment panel with Pip peeking over its corner, and the navy footer. Text lives in each page. */
+:root{
+  --navy:#13235e; --ink:#2b3a6b; --muted:#5d6b94; --line:#ecd9ad;
+  --sky1:#1f74dc; --sky2:#5fb4f5; --sky3:#bfe6ff;
+  --cream:#fbf1dc; --cream2:#f3e2bd; --gold1:#ffe28a; --gold2:#e8a92a; --gold3:#b9741a;
+  --green1:#9be055; --green2:#47a51f; --green3:#2e7413;
+  --blue1:#5db3ff; --blue2:#1f63d0; --blue3:#163f94;
+  --font:'Nunito',system-ui,sans-serif; --display:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:700 17px/1.65 var(--font);color:var(--ink);background:linear-gradient(180deg,#eaf6ff 0,#f6fbff 40%,#fff8ea 100%);min-height:100vh}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue2)}
+a:hover{color:var(--blue3)}
+.wrap{width:min(1160px,92%);margin:0 auto}
+
+/* Buttons: glossy pills with a gold rim (same as the home page) */
+.btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;min-height:52px;padding:8px 26px;border-radius:99px;
+  font:400 20px/1.05 var(--display);color:#fff;text-decoration:none;cursor:pointer;border:4px solid var(--gold1);
+  background:linear-gradient(180deg,var(--green1),var(--green2) 60%,var(--green3));
+  box-shadow:0 0 0 2px var(--gold3),0 6px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .15s ease,filter .15s ease}
+.btn:hover{color:#fff;transform:translateY(-2px);filter:brightness(1.05)}
+.btn-green{background:linear-gradient(180deg,var(--green1),var(--green2) 60%,var(--green3))}
+.btn-small{min-height:46px;padding:6px 22px;font-size:18px;border-width:3px}
+
+/* Header (as on the home page) */
+.top{background:#fff;position:relative;z-index:5;box-shadow:0 3px 0 var(--gold2),0 6px 18px rgba(19,35,94,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
+.logo img{width:150px}
+.nav-links{display:flex;gap:26px}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:900;font-size:15px}
+.nav-links a:hover{color:var(--blue2)}
+
+/* Sky band behind the top of the panel */
+.sub{position:relative;display:flow-root;padding-bottom:40px}   /* flow-root: the panel's top margin stays inside (sky band starts under the header) */
+.sky-band{position:absolute;left:0;right:0;top:0;height:320px;overflow:hidden;z-index:0;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 60%,var(--sky3) 100%)}
+.sky-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(234,246,255,0),#eaf6ff)}
+.sky-clouds{position:absolute;left:0;top:40px;width:200%;height:160px;background:url(/assets/clouds.webp) repeat-x;background-size:auto 100%;opacity:.35;animation:drift 110s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* The page: parchment panel with the gold rim, Pip peeking over the top-right corner */
+.panel-page{position:relative;z-index:1;width:min(900px,92%);margin:120px auto 0;padding:40px 40px 34px;border:6px solid transparent;border-radius:30px;
+  background:linear-gradient(180deg,#fff9ec,var(--cream)) padding-box,linear-gradient(180deg,var(--gold1),var(--gold2) 50%,var(--gold3)) border-box;
+  box-shadow:0 10px 0 rgba(185,116,26,.25),0 20px 40px rgba(19,35,94,.15)}
+.peek{position:absolute;right:-40px;top:-112px;width:170px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(10,40,110,.25));animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;color:var(--navy);letter-spacing:.3px}
+h1{font-size:clamp(34px,5vw,50px);margin:0 0 6px;padding-right:110px}
+h2{font-size:26px;margin:30px 0 8px;padding-top:16px;border-top:2px dashed var(--line);color:var(--blue2)}
+h3{font-size:20px;margin:18px 0 4px;color:#2b58b0}
+p,li{color:var(--ink)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+
+/* Invite + not-found page */
+.invite-card{text-align:center}
+.invite-card h1{padding-right:0}
+.invite-card h2{border-top:none;padding-top:6px}
+.eyebrow-small{font:900 13px/1 var(--font);letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:8px}
+.code-box{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:14px auto 22px;padding:14px 26px;border:3px dashed var(--gold2);border-radius:20px;background:#fffaf0}
+.code-box span{font-size:13px;color:var(--muted)}
+.code-box b{font-family:var(--display);font-weight:400;font-size:42px;letter-spacing:6px;color:var(--navy)}
+.link-btn{background:none;border:none;color:var(--blue2);font:900 14px var(--font);cursor:pointer;text-decoration:underline}
+.btn.big{display:flex;max-width:360px;margin:0 auto;font-size:22px;padding:12px 22px}
+.stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+.store{display:flex;flex-direction:column;min-width:180px;padding:10px 22px;border-radius:99px;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,var(--blue1),var(--blue2) 60%,var(--blue3));border:3px solid var(--gold1);box-shadow:0 0 0 2px var(--gold3),0 5px 0 rgba(0,0,0,.15)}
+.store:hover{color:#fff;filter:brightness(1.06)}
+.store strong{font:400 20px/1.1 var(--display);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.store small{color:#e3eeff;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.store.soon{filter:saturate(.35) brightness(1.08);cursor:default}
+.note{font-size:15px;max-width:460px;margin:12px auto 0;text-align:left}
+p.note{text-align:center}
+
+/* Footer (as on the home page) */
+footer{background:var(--navy);color:#c9d4f5;margin-top:30px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0}
+footer .logo img{width:120px}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px}
+.footer-links a{color:#fff;text-decoration:none;font-weight:900;font-size:14px}
+.footer-links a:hover{color:var(--gold1)}
+footer small{font-size:13px}
+
+@media (max-width:820px){.nav-links{display:none}}
+@media (max-width:560px){
+  .logo img{width:118px}
+  .panel-page{padding:28px 20px 24px;margin-top:92px;border-radius:24px}
+  .peek{width:120px;right:-12px;top:-84px}
+  h1{padding-right:70px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.sky-clouds,.peek{animation:none}}
+
+/* Keep invite artwork and long codes clear of the headline on compact phones. */
+.nav .logo,.logo picture{display:block;min-width:0}
+.nav .btn{flex:none}
+.invite-card .peek{left:0;right:auto;top:-130px}
+.code-box{max-width:100%}
+.code-box b{overflow-wrap:anywhere}
+@media(max-width:900px){
+  .peek{right:0}
+}
+@media(max-width:560px){
+  .nav{min-height:72px;gap:10px}
+  .nav .btn-small{font-size:16px;padding:6px 14px}
+  .invite-card .peek{top:-85px;width:92px}
+  .code-box{padding-inline:10px}
+  .code-box b{font-size:clamp(24px,7.5vw,36px);letter-spacing:2px}
+}

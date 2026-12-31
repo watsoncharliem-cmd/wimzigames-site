@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wimzigames.solitaire",
+      "sha256_cert_fingerprints": [
+        "EC:18:CD:63:D5:18:E5:7B:B0:54:0C:36:27:B3:33:05:52:B2:C7:DA:2F:C7:04:7B:33:45:E5:FB:E5:5B:6B:74"
+      ]
+    }
+  }
+]
